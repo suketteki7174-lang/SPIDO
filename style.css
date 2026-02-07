@@ -1,0 +1,105 @@
+/* RESET DASAR */
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body{
+    margin:0;
+    background:#000;
+    font-family:"Segoe UI", Roboto, Arial, sans-serif;
+    color:#fff;
+    overflow:hidden;
+}
+
+/* MAP */
+#map{
+    width:100%;
+    height:55vh;
+    background:#000;
+}
+
+/* DASHBOARD */
+#dashboard{
+    background:#111;
+    border-top:4px solid #ff7b00;
+    padding:10px;
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+}
+
+/* KARTU DATA */
+.metric{
+    background:#1c1c1c;
+    border-radius:14px;
+    padding:12px;
+    text-align:center;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+}
+
+/* LABEL */
+.metric .label{
+    font-size:12px;
+    color:#aaa;
+    letter-spacing:1px;
+}
+
+/* VALUE */
+.metric .value{
+    font-size:26px;
+    font-weight:800;
+    color:#ff7b00;
+    line-height:1.1;
+}
+
+/* SPEED UTAMA */
+.metric.speed{
+    grid-column:span 2;
+}
+
+.metric.speed .value{
+    font-size:52px;
+}
+
+/* KONTROL */
+.controls{
+    grid-column:span 2;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* TOMBOL BESAR */
+button{
+    width:100%;
+    padding:16px;
+    font-size:20px;
+    font-weight:900;
+    border:none;
+    border-radius:16px;
+    background:#ff7b00;
+    color:#000;
+    cursor:pointer;
+}
+
+/* RESPONSIVE LANDSCAPE (motor mount) */
+@media (orientation:landscape){
+    #map{
+        height:65vh;
+    }
+
+    .metric.speed .value{
+        font-size:44px;
+    }
+}/* ALARM OVERSPEED */
+.overspeed{
+    animation:alarmBlink 0.4s infinite;
+    text-shadow:0 0 15px red, 0 0 30px red;
+}
+
+@keyframes alarmBlink{
+    0%{opacity:1;}
+    50%{opacity:0.2;}
+    100%{opacity:1;}
+}
